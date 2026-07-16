@@ -49,4 +49,4 @@ SOURCE_GROUP               (TREE                              ${ProjectIncludePa
 ADD_LIBRARY                (${LibraryName} STATIC             ${ProjectFilesAndFolders} ${TestFilesAndFolders})
 TARGET_INCLUDE_DIRECTORIES (${LibraryName} PUBLIC             ${ProjectPathsLists} ${TestPathsLists} ${PackageIncludePaths})
 TARGET_LINK_LIBRARIES      (${LibraryName}                    ${PackageNames} gtest::gtest)
-TARGET_COMPILE_FEATURES    (${LibraryName} PUBLIC cxx_std_17)
+TARGET_COMPILE_FEATURES    (${LibraryName} PUBLIC cxx_std_23)
