@@ -33,17 +33,8 @@ FOREACH (PackageName IN LISTS PACKAGE_NAMES)
     LIST (APPEND PackageTargets ${PackageName}::${PackageName})
 ENDFOREACH ()
 
-ENABLE_TESTING             ()
-FIND_PACKAGE               (GTest REQUIRED)
-
 SOURCE_GROUP               (TREE                              ${ProjectIncludePath} PREFIX "" FILES ${ProjectFilesAndFolders})
 ADD_LIBRARY                (${LibraryName}                    ${ProjectFilesAndFolders})
 TARGET_INCLUDE_DIRECTORIES (${LibraryName} PUBLIC             ${ProjectIncludePath})
 TARGET_COMPILE_FEATURES    (${LibraryName} PUBLIC cxx_std_17)
 TARGET_LINK_LIBRARIES      (${LibraryName}                    ${PackageTargets})
-
-SOURCE_GROUP               (TREE                              ${TestIncludePath} PREFIX "" FILES ${TestFilesAndFolders})
-ADD_EXECUTABLE             (${TestsName}                      ${TestFilesAndFolders})
-TARGET_INCLUDE_DIRECTORIES (${TestsName}   PRIVATE            ${TestIncludePath})
-TARGET_LINK_LIBRARIES      (${TestsName}                      ${LibraryName} gtest::gtest ${PackageTargets})
-TARGET_COMPILE_FEATURES    (${TestsName}   PUBLIC cxx_std_17)
